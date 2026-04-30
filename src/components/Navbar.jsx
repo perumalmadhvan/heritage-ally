@@ -66,6 +66,7 @@ export default function Navbar() {
                             <li><NavLink to="/faq">faq</NavLink></li>
                             <li><NavLink to="/testimonial">testimonial</NavLink></li>
                             <li><NavLink to="/contactus">contact Us</NavLink></li>
+                            <li><NavLink to="/admin">admin</NavLink></li>
 
                             <li className="dropdown"><Link href="#"><span>nitin chouhan</span> <i className="bi bi-chevron-down toggle-dropdown"></i></Link>
                                 <ul>

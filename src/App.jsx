@@ -12,6 +12,14 @@ import ErrorPage from './pages/ErrorPage'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsAndPolicy from './pages/TermsAndPolicy'
 import TestimonialPage from './pages/TestimonialPage'
+import AdminHomePage from './pages/Admin/AdminHomePage'
+import AdminMaincategoryPage from './pages/Admin/Maincategory/AdminMaincategoryPage'
+import AdminCreateMaincategoryPage from './pages/Admin/Maincategory/AdminCreateMaincategoryPage'
+
+
+
+
+
 
 
 
@@ -32,6 +40,11 @@ export default function App() {
           <Route path='/tc' element={<TermsAndPolicy />} />
 
 
+
+          {/*admin routes*/}
+          <Route path='/admin' element={<AdminHomePage />} />
+          <Route path='/admin/maincategory' element={<AdminMaincategoryPage />} />
+          <Route path='/admin/maincategory/create' element={<AdminCreateMaincategoryPage />} />
 
 
 
