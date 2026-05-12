@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 
 import AdminSidebar from '../../../components/Admin/AdminSidebar'
 
 import TextValidators from '../../../FormValidators/TextValidators'
+import ImageValidators from '../../../FormValidators/ImageValidators'
+
+import { getMaincategory, createMaincategory } from "../../../Redux/ActionCreators/MaincategoryActionCreators"
+
+
 
 export default function AdminCreateMaincategoryPage() {
+
     let [data, setData] = useState({
         name: '',
         pic: '',
@@ -15,9 +22,10 @@ export default function AdminCreateMaincategoryPage() {
         name: "Name Field is Mendatory",
         pic: "Pic Field is Mendatory"
     })
+    let [show, setShow] = useState(false)
 
-
-    let [maincategoryStateData, setmaincategoryStateData] = useState([])
+    let MaincategoryStateData = useSelector(state => state.MaincategoryStateData)
+    let dispatch = useDispatch()
 
     let navigate = useNavigate()
 
@@ -27,51 +35,32 @@ export default function AdminCreateMaincategoryPage() {
         let value = name === "pic" ? "maincategory/" + e.target.files[0].name : e.target.value
 
         setData({ ...data, [name]: name === "status" ? (value === "1" ? true : false) : value })
-        setErrorMessage({ ...errorMessage, [name]: TextValidators(e) })
+        setErrorMessage({ ...errorMessage, [name]: name === "pic" ? ImageValidators(e) : TextValidators(e) })
 
     }
-    async function postData(e) {
+    function postData(e) {
         e.preventDefault()
         let error = Object.values(errorMessage).find(x => x !== "")
         if (error)
             setShow(true)
         else {
-            let item = maincategoryStateData.find(x => x.name?.toLocaleLowerCase() === data.name?.toLocaleLowerCase())
+            let item = MaincategoryStateData.find(x => x.name?.toLocaleLowerCase() === data.name?.toLocaleLowerCase())
             if (item) {
                 setShow(true)
                 setErrorMessage({ ...errorMessage, 'name': "maincategory with this name is already exist" })
                 return
             }
-            let response = await fetch(`${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`, {
-                method: "POST",
-                headers: {
-                    "content-type": "application/json"
-                },
-                body: JSON.stringify({ ...data })
-            })
-            response = await response.json()
-            if (response)
-                navigate("/admin/maincategory")
-            else {
-                alert("something went wrong")
-            }
+            dispatch(createMaincategory({ ...data }))
+
+            navigate("/admin/maincategory")
+
         }
 
     }
 
     useEffect(() => {
-        (async () => {
-            let response = await fetch(`${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`, {
-                method: "GET",
-                headers: {
-                    "context-type": "application/json"
-                }
-            })
-            response = await response.json()
-            setmaincategoryStateData(response)
-
-        })()
-    }, [])
+        (() => dispatch(getMaincategory()))()
+    }, [MaincategoryStateData.length])
     return (
         <>
             <div className="container my-3 admin">
@@ -85,14 +74,14 @@ export default function AdminCreateMaincategoryPage() {
                             <div className="row">
                                 <div className="col-12 mb-3">
                                     <label>Name<span className='text-danger'>*</span></label>
-                                    <input type="text" name="name" onChange={getInputData} placeholder='product Name' className={`form-control ${show && errorMessage.name ? 'border-danger' : 'border-primary'}`} />
+                                    <input type="text" name="name" onChange={getInputData} placeholder='maincategory Name' className={`form-control ${show && errorMessage.name ? 'border-danger' : 'border-primary'}`} />
                                     {show && errorMessage.name ? <p className='text-dander'>{errorMessage.name}</p> : null}
 
                                 </div>
                                 <div className="col-md-6 mb-3">
                                     <label>pic<span className='text-danger'>*</span></label>
                                     <input type="file" name="pic" onChange={getInputData} className={`form-control ${show && errorMessage.pic ? 'border-danger' : 'border-primary'}`} />
-                                    {show && errorMessage.name ? <p className='text-dander'>{errorMessage.name}</p> : null}
+                                    {show && errorMessage.name ? <p className='text-dander'>{errorMessage.pic}</p> : null}
 
                                 </div>
                                 <div className="col-md-6 mb-3">

@@ -1,35 +1,45 @@
 import React, { useEffect, useState } from 'react'
-import AdminSidebar from '../../../components/Admin/AdminSidebar'
+
+import { useDispatch, useSelector } from 'react-redux';
+
 import { Link } from 'react-router-dom'
+import DataTable from 'datatables.net-dt'
+
+import 'datatables.net-dt/css/dataTables.dataTables.min.css';
+
+import AdminSidebar from '../../../components/Admin/AdminSidebar'
+
+import { getMaincategory, deleteMaincategory } from "../../../Redux/ActionCreators/MaincategoryActionCreators"
+
+
 
 
 export default function AdminMaincategoryPage() {
-    let [maincategoryStateData, setmaincategoryStateData] = useState([])
-    async function deleteRecord(id) {
-        if (window.confirm("are you sure to delelte that record")) {
-            let response = await fetch(`${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`, {
-                method: "DELETE",
-                headers: {
-                    "context-type": "application/json"
-                }
-            })
-            response = await response.json()
-            setmaincategoryStateData(maincategoryStateData.filter(x => x.id !== id))
+    let [data, setData] = useState([])
+    let MaincategoryStateData = useSelector(state => state.MaincategoryStateData)
+    let dispatch = useDispatch()
+
+    function deleteRecord(id) {
+        if (window.confirm("are you to delete that record :")) {
+            dispatch(deleteMaincategory({ id: id }))
+            setData(data.filter(x => x.id !== id))
         }
     }
     useEffect(() => {
-        (async () => {
-            let response = await fetch(`${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`, {
-                method: "GET",
-                headers: {
-                    "context-type": "application/json"
-                }
-            })
-            response = await response.json()
-            setmaincategoryStateData(response)
+        let time = (() => {
+            dispatch(getMaincategory())
+            if (MaincategoryStateData.length) {
+                setData(MaincategoryStateData)
+            }
+            let time = setTimeout(() => {
+                new DataTable('#myTable')
+
+            }, 500)
+            return time
 
         })()
-    }, [])
+        return () => clearTimeout(time)
+    }, [MaincategoryStateData.length])
     return (
         <>
             <div className="container my-3 admin">
@@ -40,7 +50,7 @@ export default function AdminMaincategoryPage() {
                     <div className="col-md-9">
                         <h5 className='bg-primary text-center p-2 text-light'>Maincategory<Link to="/admin/maincategory/create"><i className='bi bi-plus text-light float-end'></i></Link></h5>
                         <div className="table-responsive">
-                            <table className='table table-bordered'>
+                            <table className='table table-bordered' id='myTable'>
                                 <thead>
                                     <tr>
                                         <th>id</th>
@@ -52,7 +62,7 @@ export default function AdminMaincategoryPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {maincategoryStateData.map((item) => {
+                                    {data.map((item) => {
                                         return <tr key={item.id}>
                                             <td>{item.id}</td>
                                             <td>{item.name}</td>

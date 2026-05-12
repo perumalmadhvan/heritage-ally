@@ -69,9 +69,9 @@ export default function Footer() {
                                             <nav className="footer-nav">
                                                 <Link to="/" className='text-light'>Home</Link>
                                                 <Link to="/about" className='text-light'>About</Link>
-                                                <Link to="/about" className='text-light'>shop</Link>
-                                                <Link to="/about" className='text-light'>feature</Link>
-                                                <Link to="/about" className='text-light'>faq</Link>
+                                                <Link to="/shop" className='text-light'>shop</Link>
+                                                <Link to="/feature" className='text-light'>feature</Link>
+                                                <Link to="/faq" className='text-light'>faq</Link>
                                             </nav>
                                         </div>
                                     </div>
@@ -79,10 +79,10 @@ export default function Footer() {
                                         <div className="nav-column">
                                             <h6 className="text-light">important links</h6>
                                             <nav className="footer-nav">
-                                                <Link to="/about" className='text-light'>testimonial</Link>
-                                                <Link to="/about" className='text-light'>contactus</Link>
-                                                <Link to="/about" className='text-light'>privacy-policy</Link>
-                                                <Link to="/about" className='text-light'>term and condition</Link>
+                                                <Link to="/testimonial" className='text-light'>testimonial</Link>
+                                                <Link to="/contactus" className='text-light'>contactus</Link>
+                                                <Link to="/privacy-policy" className='text-light'>privacy-policy</Link>
+                                                <Link to="/tc" className='text-light'>term and condition</Link>
                                             </nav>
                                         </div>
                                     </div>
